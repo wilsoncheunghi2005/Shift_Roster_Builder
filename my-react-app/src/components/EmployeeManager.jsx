@@ -13,6 +13,8 @@ export default function EmployeeManager({ employees, setEmployees})
 
     const [name, setName] = useState('');
     const [roles, setRoles] = useState('');
+    // 2026/06/01 0634
+    const [error, setError] = useState('');
 
     // const [form, setForm] = useState({name: '', roles: '', day: '', start: '', end: ''});
 
@@ -23,8 +25,22 @@ export default function EmployeeManager({ employees, setEmployees})
 
     const addEmployee = (e) => {
         e.preventDefault();
+
+        // 2. Check for duplicate
+        const isDuplicate = employees.some(
+            emp => emp.name.trim().toLowerCase() === name.trim().toLowerCase()
+        );
+
+        if (isDuplicate) {
+            setError("Employee name already exists!");
+            return; // Stop the function here
+        }
+
+
+
         if (!name.trim()) return;
         // 1. Create the employee
+        setError('');
         setEmployees(prev => [...prev, { id: Date.now().toString(), name, roles}]);
         setName(''); setRoles('');
         /*const newEmp = {
@@ -63,7 +79,7 @@ export default function EmployeeManager({ employees, setEmployees})
             <form onSubmit = {addEmployee}>
                 {/*2026/05/30 21:14 -> i used this method*/}
                 {/*<input name="name"  placeholder="Name"       value={form.name}       onChange={(e) => setName(e.target.value)} />*/}
-                <input name="name"  placeholder="Name"       value={name}      onChange={(e) => setName(e.target.value)} /> {/*edited*/}
+                <input name="name"  placeholder="Name"       value={name}      onChange={(e) => {setName(e.target.value); setError('');     }} /> {/*edited*/}
                 <input name="roles" placeholder="Roles"      value={roles}     onChange={(e) => setRoles(e.target.value)} /> {/*edited*/}
                 {/*2025/05/31 23:16 -> */}
                 {/*<input name="day"   placeholder="Day"        value={form.day}       onChange={handleChange} />
@@ -72,6 +88,9 @@ export default function EmployeeManager({ employees, setEmployees})
 
                 <button type="submit">Add</button>
             </form>
+
+                {/* 4. Display the warning label */}
+                {error && <p style={{ color: 'red', fontWeight: 'bold' }}>{error}</p>}
             
             <ul>
                 {employees.map(emp => 
