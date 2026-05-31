@@ -2,6 +2,8 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 
 export default function RosterGrid({ employees, shifts = []})
 {
+    // moved saveshifts position
+    const safeShifts = Array.isArray(shifts) ? shifts : [];
     console.log("ROSTER GRID RECEIVED SHIFTS:", shifts);
     return (
         <div className="grid-container">
@@ -16,13 +18,21 @@ export default function RosterGrid({ employees, shifts = []})
                 <tbody>
                     {employees.map(emp => (
                         <tr key={emp.id}>
-                            <td>{emp.name}</td>
+                            <td>{emp.name}({emp.roles})</td>
                             {
                             DAYS.map(day => {
                                 // If shifts is not an array, default it is empty
-                                const safeShifts = Array.isArray(shifts) ? shifts : [];
-                                const shift = safeShifts.find(s => s.employeeId === emp.id && s.day === day);
-                                return <td key={day} className= {shift ?'conflict-check' : ''}>{shift ? `${shift.startTime}-${shift.endTime}` : '-'}</td> 
+                                
+                                const shift = safeShifts.find(s => { 
+                                    // 2026/05/31 22:39 -> added console.log to debug
+                                    // 2026/05/31 22:41 -> Updated s.day() checking condition
+                                    const match = s.employeeId === emp.id && s.day.toLowerCase() === day.toLowerCase();
+                                    if (match) console.log("MATCH FOUND!", s);
+                                    return match;
+                                } ) ;
+                                return <td key={day} className= {shift ?'conflict-check' : ''}>
+                                    {shift ? `${shift.start}-${shift.end}` : '-'}
+                                </td> 
                             
                             })}
                         </tr>

@@ -24,3 +24,9 @@ II. EmployeeManager.jsx
 
 III. EmployeeManager.jsx and RosterGrid.jsx (2025/05/31 15:36)
 - I asked AI how to pass the data from EmployeeManager.jsx to RosterGrid.jsx
+
+
+IV. I re-read the requirement (2026/05/31, 23:09)
+    The better approach would be:
+        For bullet pt 1, there is a enter bar for name, and the assigned role
+        For bullet pt 2, there is a enter bar for day, start time, end time

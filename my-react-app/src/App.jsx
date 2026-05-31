@@ -2,6 +2,7 @@ import { useState } from 'react'
 import EmployeeManager from './components/EmployeeManager';
 import RosterGrid from './components/RosterGrid';
 import SummaryPanel from './components/SummaryPanel'
+import ShiftAssignment from './components/ShiftsAssignments';
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
 // import heroImg from './assets/hero.png'
@@ -53,7 +54,14 @@ function App() {
 
           <div className='EmployeeManager'>
 
-              <EmployeeManager employees = {employees} setEmployees = {setEmployees} setShifts={setShifts} />
+              <EmployeeManager employees = {employees} setEmployees = {setEmployees} /*setShifts={setShifts}*/ />
+              <hr />
+
+          {/* Assignment Component */}
+          <ShiftAssignment 
+            employees={employees} 
+            setShifts={setShifts} 
+          />
 
           </div>
 
