@@ -33,9 +33,25 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
             return;
         }
 
+        // 1. Basic empty field validation
+        if (!empId || !day || !start || !end) {
+            alert("Please fill in all fields.");
+            return;
+        }
+        // 2. Logic validation: Ensure Start Time is before End Time
+        const [startH, startM] = start.split(':').map(Number);
+        const [endH, endM] = end.split(':').map(Number); // Assuming end is endSeq or your var name
+        
+        const startTotal = startH * 60 + startM;
+        const endTotal = endH * 60 + endM;
+
+        if (startTotal >= endTotal) {
+            alert("End time must be after start time.");
+            return;
+        }
 
         // 2026/06/01 07:02
-        const tempShifts = [...shifts, { employeeId: empId, day }];
+        const tempShifts = [...shifts, { employeeId: empId, day: standardizedDay }];
         const consecutive = getConsecutiveDays(empId, tempShifts);
         if (consecutive > 5) {
             alert("Warning: This exceeds the 5-day consecutive limit!");
@@ -45,7 +61,7 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
         // CONFLICT DETECTION LOGIC
         const isOverlapping = shifts.some(s => {
             // Check if same employee on same day
-            if (s.employeeId !== empId || s.day.toLowerCase() !== day.toLowerCase()) return false;
+            if (s.employeeId !== empId || s.day.toLowerCase() !== standardizedDay.toLowerCase()) return false;
             
             // Time parsing
             const newStart = parseInt(start.replace(':', ''));
@@ -64,6 +80,8 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
         }
 
         setShifts(prev => [...prev, { id: Date.now().toString(), employeeId: empId, day: standardizedDay, start, end }]);
+        // Clear inputs
+        setDay(''); setStart(''); setEnd('');
     };
 
     return (
