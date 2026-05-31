@@ -60,6 +60,7 @@ function App() {
           {/* Assignment Component */}
           <ShiftAssignment 
             employees={employees} 
+            shifts = {shifts}
             setShifts={setShifts} 
           />
 

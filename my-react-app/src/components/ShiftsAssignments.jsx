@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function ShiftAssignment({ employees, setShifts }) {
+export default function ShiftAssignment({ employees, shifts, setShifts }) {
     const [empId, setEmpId] = useState('');
     const [day, setDay] = useState('');
     const [start, setStart] = useState('');
@@ -8,6 +8,29 @@ export default function ShiftAssignment({ employees, setShifts }) {
 
     const addShift = (e) => {
         e.preventDefault();
+
+        // 2026/06/01, 06:49
+        // CONFLICT DETECTION LOGIC
+        const isOverlapping = shifts.some(s => {
+            // Check if same employee on same day
+            if (s.employeeId !== empId || s.day.toLowerCase() !== day.toLowerCase()) return false;
+            
+            // Time parsing
+            const newStart = parseInt(start.replace(':', ''));
+            const newEnd = parseInt(end.replace(':', ''));
+            const existingStart = parseInt(s.start.replace(':', ''));
+            const existingEnd = parseInt(s.end.replace(':', ''));
+
+            // Overlap condition: new shift starts before existing ends 
+            // AND new shift ends after existing starts
+            return newStart < existingEnd && newEnd > existingStart;
+        });
+
+        if (isOverlapping) {
+            alert("Warning: This shift overlaps with an existing assignment for this employee!");
+            return; // Stop the function
+        }
+
         setShifts(prev => [...prev, { id: Date.now().toString(), employeeId: empId, day, start, end }]);
     };
 
