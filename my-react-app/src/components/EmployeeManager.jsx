@@ -28,8 +28,10 @@ export default function EmployeeManager({ employees, setEmployees, setShifts})
             roles: form.roles.split(',').map(r => r.trim()).filter(r => r !== ''),
             // schedule: { day: form.day, start: form.start, end: form.end }
         };
+        // Update employees
         setEmployees(prev => [...prev, newEmp]); 
 
+        // Update shifts
         if (form.day && form.start && form.end)
         {
             const newShift = {
@@ -39,9 +41,10 @@ export default function EmployeeManager({ employees, setEmployees, setShifts})
                 startTime: form.start,
                 endTime: form.end
             };
-            setShifts({ name: '', roles: '', day: '', start: '', end: ''});
+            // 2026/05/31 2205: func update pattern to append new shift
+            setShifts(prevShifts => [...prevShifts, newShift]);
         }
-
+        // 3. Reset form
         setForm({ name: '', roles: '', day: '', start: '', end: ''});
     };
 
