@@ -31,6 +31,33 @@ function App() {
 
   console.log("SHIFTS STATE:", shifts);
 
+  const exportToCSV = () => {
+    // 1. Define the headers
+    const headers = ["Employee ID", "Day", "Start Time", "End Time"];
+    
+    // 2. Convert shifts into CSV rows
+    const rows = shifts.map(s => [
+        s.employeeId, 
+        s.day, 
+        s.start, 
+        s.end
+    ]);
+
+    // 3. Combine headers and rows
+    const csvContent = [
+        headers.join(","),
+        ...rows.map(row => row.join(","))
+    ].join("\n");
+
+    // 4. Create a Blob and trigger download
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', 'roster.csv');
+    a.click();
+  };
+
   return (
     <div className = "app-container">
       
@@ -43,6 +70,7 @@ function App() {
           <div className='main-content'>
           
               <RosterGrid employees = {employees} shifts = {shifts} />
+              <button onClick={exportToCSV}>Export Roster to CSV</button>
         
           </div>
 

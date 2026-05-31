@@ -6,9 +6,33 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
     const [day, setDay] = useState('');
     const [start, setStart] = useState('');
     const [end, setEnd] = useState('');
+    // 2026/06/01 0732
+    const normalizeDay = (input) => {
+        const dayMap = {
+            'mon': 'Monday', 'monday': 'Monday',
+            'tue': 'Tuesday', 'tues': 'Tuesday', 'tuesday': 'Tuesday',
+            'wed': 'Wednesday', 'wednes': 'Wednesday', 'wednesday': 'Wednesday',
+            'thu': 'Thursday', 'thur': 'Thursday', 'thurs': 'Thursday', 'thursday': 'Thursday',
+            'fri': 'Friday', 'friday': 'Friday',
+            'sat': 'Saturday', 'saturday': 'Saturday',
+            'sun': 'Sunday', 'sunday': 'Sunday'
+        };
+
+        const cleanInput = input.trim().toLowerCase();
+        return dayMap[cleanInput] || null; // Returns null if input is invalid
+    };
+
 
     const addShift = (e) => {
         e.preventDefault();
+
+        // 2026/06/01 07:33
+        const standardizedDay = normalizeDay(day);
+        if (!standardizedDay) {
+            alert("Invalid day format. Please enter a valid day (e.g., Mon, Monday, Thu, Thur).");
+            return;
+        }
+
 
         // 2026/06/01 07:02
         const tempShifts = [...shifts, { employeeId: empId, day }];
@@ -39,7 +63,7 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
             return; // Stop the function
         }
 
-        setShifts(prev => [...prev, { id: Date.now().toString(), employeeId: empId, day, start, end }]);
+        setShifts(prev => [...prev, { id: Date.now().toString(), employeeId: empId, day: standardizedDay, start, end }]);
     };
 
     return (

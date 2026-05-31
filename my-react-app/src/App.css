@@ -188,3 +188,21 @@
     border: 1px solid #ddd;
   }
 }
+
+@media print {
+    /* Hide everything that shouldn't be on paper */
+    .EmployeeManager, .app-container header, button {
+        display: none !important;
+    }
+    
+    /* Ensure the table is visible and formatted for print */
+    .grid-container {
+        display: block !important;
+        width: 100%;
+    }
+    
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+}
