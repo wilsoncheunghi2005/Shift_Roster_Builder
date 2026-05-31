@@ -41,7 +41,7 @@ function App() {
         
           <div className='main-content'>
           
-              <RosterGrid employees = {employees} shifts = {shifts} setShifts = {setShifts} />
+              <RosterGrid employees = {employees} shifts = {shifts} />
         
           </div>
 
