@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getConsecutiveDays } from "../utils/shiftUtils";
 
 export default function ShiftAssignment({ employees, shifts, setShifts }) {
     const [empId, setEmpId] = useState('');
@@ -9,6 +10,13 @@ export default function ShiftAssignment({ employees, shifts, setShifts }) {
     const addShift = (e) => {
         e.preventDefault();
 
+        // 2026/06/01 07:02
+        const tempShifts = [...shifts, { employeeId: empId, day }];
+        const consecutive = getConsecutiveDays(empId, tempShifts);
+        if (consecutive > 5) {
+            alert("Warning: This exceeds the 5-day consecutive limit!");
+            return;
+        }
         // 2026/06/01, 06:49
         // CONFLICT DETECTION LOGIC
         const isOverlapping = shifts.some(s => {
