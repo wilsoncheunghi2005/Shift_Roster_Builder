@@ -1,0 +1,64 @@
+import { useState } from 'react'
+import EmployeeManager from './components/EmployeeManager';
+import RosterGrid from './components/RosterGrid';
+import SummaryPanel from './components/SummaryPanel'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
+// import heroImg from './assets/hero.png'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+  
+  const [employees, setEmployees] = useState([
+    /*{ id: '1', name: 'Alex', roles: ['Cashier', 'Supervisior'] },
+    { id: '2', name: 'Sam', roles: ['Cook']}*/
+  ]);
+  
+  const [shifts, setShifts] = useState([
+    /*{
+      id: 's1',
+      employeeId: '1',
+      day: 'Monday',
+      startTime: '09:00',
+      endTime: '17:00'
+    }*/
+  ]);
+
+
+  return (
+    <div className = "app-container">
+      
+      <header>
+        <h1> Roaster Management System </h1>
+      </header>
+
+      <main className= 'dashboard-layout'>
+        
+          <div className='main-content'>
+          
+              <RosterGrid employees = {employees} shifts = {shifts} setShifts = {setShifts} />
+        
+          </div>
+
+          <div className='sidebar2'>
+
+              <SummaryPanel employees = {employees} shifts = {shifts} />
+          
+          </div>
+
+          <div className='sidebar'>
+
+              <EmployeeManager employees = {employees} setEmployees = {setEmployees} setShifts={setShifts} />
+
+          </div>
+
+         
+
+      </main>
+    
+    </div>
+  );
+}
+
+export default App
