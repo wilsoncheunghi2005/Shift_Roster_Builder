@@ -11,7 +11,7 @@ function App() {
   // Console log
   
 
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState();
   
   const [employees, setEmployees] = useState([
     /*{ id: '1', name: 'Alex', roles: ['Cashier', 'Supervisior'] },
@@ -34,7 +34,7 @@ function App() {
     <div className = "app-container">
       
       <header>
-        <h1> Roaster Management System </h1>
+        <h1> Roster Management System </h1>
       </header>
 
       <main className= 'dashboard-layout'>
@@ -45,13 +45,13 @@ function App() {
         
           </div>
 
-          <div className='sidebar2'>
+          <div className='SummaryPanel'>
 
               <SummaryPanel employees = {employees} shifts = {shifts} />
           
           </div>
 
-          <div className='sidebar'>
+          <div className='EmployeeManager'>
 
               <EmployeeManager employees = {employees} setEmployees = {setEmployees} setShifts={setShifts} />
 

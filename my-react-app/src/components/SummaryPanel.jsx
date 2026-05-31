@@ -13,7 +13,7 @@ export default function SummaryPanel({ employees, shifts})
     };
 
     return (
-        <div className="card">
+        <div className="SummaryPanel">
             <h3>Summary Panel: Weekly Hours</h3>
             {employees.length === 0 ? (
                 <p>No employees found.</p>

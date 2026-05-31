@@ -49,7 +49,7 @@ export default function EmployeeManager({ employees, setEmployees, setShifts})
     };
 
     return (
-        <div className = "card">
+        <div className = "EmployeeManager">
             <h3>Manage Employees</h3>
             <form onSubmit = {addEmployee}>
                 {/*2026/05/30 21:14 -> i used this method*/}
