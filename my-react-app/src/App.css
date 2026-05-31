@@ -188,7 +188,7 @@
     border: 1px solid #ddd;
   }
 }
-
+/* 2026/06/01 0748 */
 @media print {
     /* Hide everything that shouldn't be on paper */
     .EmployeeManager, .app-container header, button {
