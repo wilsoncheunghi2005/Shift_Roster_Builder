@@ -22,18 +22,31 @@ export default function RosterGrid({ employees, shifts = []})
                             {
                             DAYS.map(day => {
                                 // If shifts is not an array, default it is empty
-                                
-                                const shift = safeShifts.find(s => { 
+                                // .find() changed to filter due to get all matching shifts
+                                const shiftsForDay = safeShifts.filter(s => { 
                                     // 2026/05/31 22:39 -> added console.log to debug
                                     // 2026/05/31 22:41 -> Updated s.day() checking condition
                                     const match = s.employeeId === emp.id && s.day.toLowerCase() === day.toLowerCase();
                                     if (match) console.log("MATCH FOUND!", s);
                                     return match;
                                 } ) ;
-                                return <td key={day} className= {shift ?'conflict-check' : ''}>
+                                // 2. Render all shifts found, or '-' if the array is empty
+                                /*return <td key={day} className= {shift ?'conflict-check' : ''}>
                                     {shift ? `${shift.start}-${shift.end}` : '-'}
-                                </td> 
-                            
+                                </td>*/ 
+                                return (
+                                    <td key={day} className={shiftsForDay.length > 0 ? 'conflict-check' : ''}>
+                                        {shiftsForDay.length > 0 ? (
+                                            <div className="shift-cell">
+                                                {shiftsForDay.map((s, index) => (
+                                                    <div key={index} className="shift-item">
+                                                        {s.start}-{s.end}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : '-'}
+                                    </td>
+                                );
                             })}
                         </tr>
                     ))}
