@@ -1,7 +1,8 @@
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export default function RosterGrid({ employees, shifts})
+export default function RosterGrid({ employees, shifts = []})
 {
+    console.log("ROSTER GRID RECEIVED SHIFTS:", shifts);
     return (
         <div className="grid-container">
             <table>
@@ -18,7 +19,9 @@ export default function RosterGrid({ employees, shifts})
                             <td>{emp.name}</td>
                             {
                             DAYS.map(day => {
-                                const shift = shifts.find(s => s.employeeId === emp.id && s.day === day);
+                                // If shifts is not an array, default it is empty
+                                const safeShifts = Array.isArray(shifts) ? shifts : [];
+                                const shift = safeShifts.find(s => s.employeeId === emp.id && s.day === day);
                                 return <td key={day} className= {shift ?'conflict-check' : ''}>{shift ? `${shift.startTime}-${shift.endTime}` : '-'}</td> 
                             
                             })}

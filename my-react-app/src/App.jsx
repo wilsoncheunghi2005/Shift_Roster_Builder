@@ -8,6 +8,9 @@ import SummaryPanel from './components/SummaryPanel'
 import './App.css'
 
 function App() {
+  // Console log
+  
+
   const [count, setCount] = useState(0)
   
   const [employees, setEmployees] = useState([
@@ -25,6 +28,7 @@ function App() {
     }*/
   ]);
 
+  console.log("SHIFTS STATE:", shifts);
 
   return (
     <div className = "app-container">

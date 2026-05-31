@@ -21,14 +21,27 @@ export default function EmployeeManager({ employees, setEmployees, setShifts})
     const addEmployee = (e) => {
         e.preventDefault();
         if (!form.name.trim()) return;
-
+        // 1. Create the employee
         const newEmp = {
             id: Date.now().toString(),
             name: form.name.trim(),
             roles: form.roles.split(',').map(r => r.trim()).filter(r => r !== ''),
-            schedule: { day: form.day, start: form.start, end: form.end }
+            // schedule: { day: form.day, start: form.start, end: form.end }
         };
         setEmployees(prev => [...prev, newEmp]); 
+
+        if (form.day && form.start && form.end)
+        {
+            const newShift = {
+                id: Date.now().toString(),
+                employeeId: newEmp.id,
+                day: form.day,
+                startTime: form.start,
+                endTime: form.end
+            };
+            setShifts({ name: '', roles: '', day: '', start: '', end: ''});
+        }
+
         setForm({ name: '', roles: '', day: '', start: '', end: ''});
     };
 
@@ -38,11 +51,11 @@ export default function EmployeeManager({ employees, setEmployees, setShifts})
             <form onSubmit = {addEmployee}>
                 {/*2026/05/30 21:14 -> i used this method*/}
                 {/*<input name="name"  placeholder="Name"       value={form.name}       onChange={(e) => setName(e.target.value)} />*/}
-                <input name="name"  placeholder="Name"       value={form.name}       onChange={handleChange} />
-                <input name="roles" placeholder="Roles"      value={form.roles}      onChange={handleChange} />
-                <input name="day"   placeholder="Day"        value={form.day}        onChange={handleChange} />
-                <input name="start" placeholder="Start Time" value={form.startTime}  onChange={handleChange} />
-                <input name="end"   placeholder="End Time"   value={form.endTime}    onChange={handleChange} />
+                <input name="name"  placeholder="Name"       value={form.name}      onChange={handleChange} />
+                <input name="roles" placeholder="Roles"      value={form.roles}     onChange={handleChange} />
+                <input name="day"   placeholder="Day"        value={form.day}       onChange={handleChange} />
+                <input name="start" placeholder="Start Time" value={form.start}     onChange={handleChange} />
+                <input name="end"   placeholder="End Time"   value={form.end}       onChange={handleChange} />
 
                 <button type="submit">Add</button>
             </form>
