@@ -206,3 +206,26 @@
         width: 100%;
     }
 }
+
+/* Add this to App.css */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto; /* This allows horizontal scrolling on mobile */
+  -webkit-overflow-scrolling: touch; /* Makes the scroll feel smooth on iOS */
+  margin-bottom: 20px;
+}
+
+/* Ensure the table itself doesn't shrink to nothing */
+.grid-container table {
+  min-width: 800px; /* Forces the table to maintain readable size */
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  /* Smaller padding on mobile to save space */
+  .grid-container th, 
+  .grid-container td {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}

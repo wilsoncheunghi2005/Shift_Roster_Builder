@@ -7,6 +7,7 @@ export default function RosterGrid({ employees, shifts = []})
     console.log("ROSTER GRID RECEIVED SHIFTS:", shifts);
     return (
         <div className="grid-container">
+            <div className="table-responsive-wrapper">
             <table>
                 <thead>
                     <tr>
@@ -52,6 +53,7 @@ export default function RosterGrid({ employees, shifts = []})
                     ))}
                 </tbody>
             </table>
+            </div>
         </div>
     );
 }
