@@ -14,20 +14,9 @@ function App() {
 
   const [count, setCount] = useState();
   
-  const [employees, setEmployees] = useState([
-    /*{ id: '1', name: 'Alex', roles: ['Cashier', 'Supervisior'] },
-    { id: '2', name: 'Sam', roles: ['Cook']}*/
-  ]);
+  const [employees, setEmployees] = useState([]);
   
-  const [shifts, setShifts] = useState([
-    /*{
-      id: 's1',
-      employeeId: '1',
-      day: 'Monday',
-      startTime: '09:00',
-      endTime: '17:00'
-    }*/
-  ]);
+  const [shifts, setShifts] = useState([]);
 
   console.log("SHIFTS STATE:", shifts);
   // 2026/06/01 0748

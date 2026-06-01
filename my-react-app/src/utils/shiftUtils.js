@@ -4,13 +4,6 @@ export const getConsecutiveDays = (empId, shifts) => {
         'Monday': 1, 'Tuesday': 2, 'Wednesday': 3, 
         'Thursday': 4, 'Friday': 5, 'Saturday': 6, 'Sunday': 7
     };
-    /*
-    const workedDays = [...new Set(
-        shifts
-            .filter(s => s.employeeId === empId)
-            .map(s => dayMap[s.day.charAt(0).toUpperCase() + s.day.slice(1).toLowerCase()])
-    )].sort((a, b) => a - b);
-    */
     // 2026/06/01 0741
     const workedDays = [...new Set(
     shifts

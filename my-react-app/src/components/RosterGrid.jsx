@@ -31,10 +31,7 @@ export default function RosterGrid({ employees, shifts = []})
                                     if (match) console.log("MATCH FOUND!", s);
                                     return match;
                                 } ) ;
-                                // 2. Render all shifts found, or '-' if the array is empty
-                                /*return <td key={day} className= {shift ?'conflict-check' : ''}>
-                                    {shift ? `${shift.start}-${shift.end}` : '-'}
-                                </td>*/ 
+                                
                                 return (
                                     <td key={day} className={shiftsForDay.length > 0 ? 'conflict-check' : ''}>
                                         {shiftsForDay.length > 0 ? (
