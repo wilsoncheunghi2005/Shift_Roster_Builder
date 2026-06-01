@@ -28,7 +28,13 @@ function App() {
 
     // 1. Generate a timestamp (e.g., "2026-06-01_07-58")
     const now = new Date();
-    const timestamp = now.toISOString().replace(/T/, '_').replace(/:/g, '-').slice(0, 16);
+    const offsetDate = new Date(now.getTime() + (8 * 60 * 60 * 1000));
+    
+    // 2. Format as YYYY-MM-DD_HH-mm
+    const timestamp = offsetDate.toISOString()
+        .replace(/T/, '_')
+        .replace(/:/g, '-')
+        .slice(0, 16);
 
     // 2. Map employees into rows
     const rows = employees.map(emp => {
