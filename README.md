@@ -48,12 +48,13 @@ Design Decisions
 
     Responsiveness: I implemented a table-responsive-wrapper that enables smooth, native-feeling horizontal swiping on mobile devices, ensuring the 7-day schedule remains readable without breaking the layout.
 
-    Conflict Handling: Overlap detection is performed by checking start/end time integers against existing shifts, while the consecutive day limit is tracked using a custom algorithm that maps days to numerical sequences.
+    • Conflict Detection: Real-time validation to prevent overlapping shifts and flag 6+ consecutive workdays (5-day limit).
 
+Additional Features
 
-
-
-
+• CSV Export: Generate a portable CSV file of the current roster with a unique timestamp.
+• Print-Friendly: Dedicated print styles to hide UI controls and produce clean, physical copies of the roster.
+• Mobile-Responsive: Optimized layout with touch-friendly horizontal scrolling for the roster grid.
 
 
 
